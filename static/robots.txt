@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://axle-clearance.seethespecs.com/sitemap.xml
