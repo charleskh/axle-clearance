@@ -249,3 +249,12 @@ test('a smaller selected tire reads as a loss', async ({ page }) => {
 test('a normal build has no staging banner', async ({ page }) => {
   await expect(page.getByTestId('staging-banner')).toHaveCount(0);
 });
+
+test('robots.txt points at a sitemap that lists this page', async ({ request }) => {
+  const site = 'https://axle-clearance.seethespecs.com/';
+  const robots = await request.get('/robots.txt');
+  expect(await robots.text()).toContain(`Sitemap: ${site}sitemap.xml`);
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  expect(await sitemap.text()).toContain(`<loc>${site}</loc>`);
+});
